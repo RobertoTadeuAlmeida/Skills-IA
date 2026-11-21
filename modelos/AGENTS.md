@@ -5,7 +5,7 @@ Modelo de AGENTS.md para qualquer projeto.
 Copie para a raiz do projeto e preencha os campos <entre sinais>.
 Apague as seções que não se aplicam e estes comentários.
 Para o Claude Code, crie também um CLAUDE.md contendo apenas: @AGENTS.md
-Origem: repositório Skils-IA — docs/regras-ia.md e docs/fluxo-desenvolvimento.md
+Origem: repositório Skills-IA — docs/regras-ia.md e docs/fluxo-desenvolvimento.md
 -->
 
 ## Sobre o projeto

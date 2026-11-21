@@ -1,4 +1,4 @@
-# Skils-IA
+# Skills-IA
 
 Base de conhecimento sobre **como desenvolver com IA**: um modelo de desenvolvimento, regras para agentes, modelos prontos para copiar e guias de quais ferramentas usar.
 
@@ -100,6 +100,7 @@ Arquivos prontos para copiar para os seus projetos.
 
 | Data | Alteração |
 |---|---|
+| 2026-11-21 | Repositório renomeado de "Skils-IA" para "Skills-IA". |
 | 2026-11-21 | Revisão geral: novo [Fluxo de desenvolvimento](docs/fluxo-desenvolvimento.md) e [Glossário](docs/glossario.md); pasta `modelos/` (AGENTS.md, especificação, prompt de protótipo e modelo de documento); "Por onde começar"; mapa para agentes no AGENTS.md; fontes e "Revisar a cada" em todos os documentos; conteúdo duplicado centralizado. |
 | 2026-11-21 | [Regras para IAs](docs/regras-ia.md): preferências pessoais passam a ser documentadas no `AGENTS.md` de cada projeto. |
 | 2026-11-21 | Criação do documento [Ferramentas de IA para desenvolvimento](docs/ferramentas.md). |
