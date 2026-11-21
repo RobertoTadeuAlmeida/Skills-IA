@@ -60,6 +60,7 @@ Ideias de próximos documentos (mover para a tabela acima quando forem criados):
 
 | Data | Alteração |
 |---|---|
+| 2026-11-21 | [Regras para IAs](docs/regras-ia.md): preferências pessoais passam a ser documentadas no `AGENTS.md` de cada projeto. |
 | 2026-11-21 | Criação do documento [Ferramentas de IA para desenvolvimento](docs/ferramentas.md). |
 | 2026-11-21 | Criação do documento [IAs para protótipos e MVPs](docs/prototipos-e-mvps.md). |
 | 2026-11-21 | Criação do documento [IDEs e agentes de código](docs/ides-e-agentes.md); atualização das tabelas de arquivos de regras em Dicas e Regras (Gemini CLI → Antigravity CLI). |

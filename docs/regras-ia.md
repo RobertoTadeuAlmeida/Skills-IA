@@ -81,13 +81,23 @@ _(adicione aqui regras específicas de cada modelo)_
 
 ## Preferências pessoais
 
-Meu gosto pessoal. Ajuste por projeto quando necessário.
+As preferências pessoais **não ficam neste documento**. Elas são construídas durante o desenvolvimento de cada projeto e documentadas no `AGENTS.md` **daquele projeto**.
 
-- Respostas e documentação em **português**; código, nomes de variáveis e commits podem ficar em inglês.
-- Explicações diretas, sem enrolação.
-- Preferir soluções simples a abstrações antecipadas.
+Como funciona:
 
-_(adicione suas preferências aqui)_
+1. A IA faz algo de um jeito que me desagrada.
+2. Eu registro a preferência no `AGENTS.md` do projeto, na seção **Preferências pessoais**, com o motivo quando ajudar.
+3. A partir daí, a regra vale para todas as IAs naquele projeto.
+
+Formato sugerido no `AGENTS.md` do projeto:
+
+```markdown
+## Preferências pessoais
+
+- <o que fazer ou não fazer> — <motivo, se ajudar>
+```
+
+Se uma mesma preferência se repetir em vários projetos, ela pode subir para as [Regras universais](#regras-universais) ou para as [Regras por IA](#regras-por-ia).
 
 ---
 
@@ -114,5 +124,6 @@ Este repositório já segue esse modelo: veja [AGENTS.md](../AGENTS.md).
 
 | Data | Alteração |
 |---|---|
+| 2026-11-21 | Preferências pessoais passam a ser construídas e documentadas no `AGENTS.md` de cada projeto. |
 | 2026-11-21 | Tabela "Como aplicar" atualizada (Gemini CLI → Zed/Junie) e link para IDEs e agentes. |
 | 2026-11-21 | Criação do documento com regras universais, por IA, preferências pessoais e como aplicar. |
