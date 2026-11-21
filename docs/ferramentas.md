@@ -2,6 +2,7 @@
 
 > **Objetivo:** conhecer as ferramentas do mercado que ajudam a desenvolver com IA ou a construir soluções com IA, e saber para que serve cada uma.
 > **Última revisão:** 2026-11-21
+> **Revisar a cada:** 3 meses
 
 Este documento cobre o que fica **em volta** dos chats e agentes de código: automação, construção de agentes, revisão de código, MCP, observabilidade, gateways, bancos vetoriais e modelos locais. Os chats estão em [Chats de IA](chats.md), e as IDEs e os agentes de código em [IDEs e agentes de código](ides-e-agentes.md).
 
@@ -21,6 +22,7 @@ Este documento cobre o que fica **em volta** dos chats e agentes de código: aut
 - [Modelos locais](#modelos-locais)
 - [Combinações sugeridas](#combinações-sugeridas)
 - [Minhas experiências](#minhas-experiências)
+- [Fontes](#fontes)
 - [Histórico](#histórico)
 
 ---
@@ -254,8 +256,26 @@ _(nenhum registro ainda)_
 
 ---
 
+## Fontes
+
+Consultadas em 2026-11-21. Os rankings variam entre fontes; aqui só a utilidade de cada ferramenta foi usada. Notícias de aquisição não confirmadas (Langfuse/ClickHouse, Arize/Dynatrace, Flowise/Workday) ficaram de fora.
+
+- [n8n — Relatório 2026 de ferramentas de agentes](https://n8n.io/reports/2026-ai-agent-development-tools/) — fornecedor
+- [Langflow vs n8n vs Flowise vs Dify (2026)](https://baeseokjae.github.io/posts/langflow-vs-n8n-vs-flowise-vs-dify-4way-2026/) — terceiro
+- [dev.to — Flowise, Dify e n8n em 30 clientes](https://dev.to/jahanzaibai/i-tested-flowise-dify-and-n8n-across-30-client-deployments-here-is-my-verdict-447) — terceiro
+- [LangChain — Frameworks de agentes 2026](https://www.langchain.com/resources/ai-agent-frameworks) — fornecedor
+- [Scrimba — Melhores servidores MCP 2026](https://scrimba.com/articles/best-mcp-servers-for-developers-2026/) — terceiro
+- [Builder.io — Servidores MCP 2026](https://www.builder.io/blog/best-mcp-servers-2026) — terceiro
+- [CodeRabbit vs Greptile vs Qodo (2026)](https://tech-insider.org/coderabbit-vs-greptile-vs-qodo-2026/) — terceiro
+- [Firecrawl — Ferramentas de observabilidade de LLM](https://www.firecrawl.dev/blog/best-llm-observability-tools) — terceiro
+- [dev.to — Gateways de LLM 2026](https://dev.to/moksh/llm-gateways-in-2026-openrouter-litellm-portkey-and-cloudflare-compared-4le) — terceiro
+- [OpenRouter — OpenRouter vs LiteLLM](https://openrouter.ai/blog/insights/openrouter-vs-litellm/) — fornecedor
+
+---
+
 ## Histórico
 
 | Data | Alteração |
 |---|---|
+| 2026-11-21 | Revisão: fontes e campo de revisão. |
 | 2026-11-21 | Criação do documento com 9 categorias de ferramentas e combinações sugeridas. |

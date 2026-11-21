@@ -2,6 +2,7 @@
 
 > **Objetivo:** saber quando e como usar IAs que criam aplicações do zero, sem precisar olhar o código, para entregar protótipos e MVPs funcionais.
 > **Última revisão:** 2026-11-21
+> **Revisar a cada:** 3 meses
 
 ---
 
@@ -15,6 +16,7 @@
 - [Checklist antes de publicar](#checklist-antes-de-publicar)
 - [Do protótipo ao projeto real](#do-protótipo-ao-projeto-real)
 - [Minhas experiências](#minhas-experiências)
+- [Fontes](#fontes)
 - [Histórico](#histórico)
 
 ---
@@ -122,7 +124,7 @@ Os preços e planos mudam com frequência; confira na página oficial. **Exporta
 **Link:** https://base44.com
 
 - **Em que é bom:** apps de negócio (painéis, CRMs, ferramentas internas) com backend, banco e login já embutidos. Pertence à Wix.
-- **Exportar código:** limitado; verifique antes de depender da plataforma.
+- **Exportar código:** limitado ⚠️ não verificado; confira antes de depender da plataforma.
 - **Cuidados:** no plano gratuito, os apps podem ficar acessíveis para quem tiver o link.
 
 ### Rork
@@ -146,7 +148,7 @@ Os preços e planos mudam com frequência; confira na página oficial. **Exporta
 **Link:** https://www.figma.com/make
 
 - **Em que é bom:** transforma designs do Figma em protótipos funcionais. Ideal para designers e para validar interface.
-- **Exportar código:** parcial; o envio para o GitHub é só em uma direção.
+- **Exportar código:** parcial; o envio para o GitHub é só em uma direção ⚠️ não verificado em fonte oficial.
 - **Cuidados:** foco em protótipo, não em app de produção.
 
 ### Google AI Studio e Firebase Studio
@@ -169,23 +171,9 @@ Os preços e planos mudam com frequência; confira na página oficial. **Exporta
 
 ## Como pedir um protótipo
 
-Mesmo sem olhar o código, a [Dica 1 — Seja específico](dicas.md#dica-1--seja-específico) continua valendo. Modelo de pedido:
+Mesmo sem olhar o código, a [Dica 1 — Seja específico](dicas.md#dica-1--seja-específico) continua valendo.
 
-```
-Crie um protótipo de <tipo de app> para <público>.
-
-Objetivo da validação: <o que quero descobrir com este protótipo>.
-
-Telas:
-1. <tela> — <o que tem e o que faz>
-2. <tela> — ...
-
-Fluxo principal: <passo a passo do usuário>.
-
-Dados: use apenas dados fictícios.
-Visual: <estilo, cores, referência>.
-Fora do escopo: pagamentos, e-mails reais, integrações externas.
-```
+Modelo de pedido pronto para copiar: [modelos/prompt-prototipo.md](../modelos/prompt-prototipo.md). Ele cobre objetivo da validação, telas, fluxo principal, dados fictícios, visual e o que fica fora do escopo.
 
 Dicas:
 - **Comece pelo fluxo principal** e só depois adicione o resto.
@@ -217,7 +205,7 @@ Quando a ideia for validada:
 1. **Exporte o código** para o GitHub.
 2. **Documente o que foi validado:** telas, fluxos, regras de negócio e feedback recebido.
 3. **Decida:** evoluir o código do protótipo ou reescrever. Reescrever costuma ser melhor quando a arquitetura do protótipo não aguenta o crescimento.
-4. **Aplique o fluxo de projeto escalável:** [regras para IAs](regras-ia.md), `AGENTS.md`, testes, revisão de código e um agente de código ([IDEs e agentes](ides-e-agentes.md)), com você tomando as decisões.
+4. **Siga o [Fluxo de desenvolvimento com IA](fluxo-desenvolvimento.md)** a partir da Etapa 1: especificação, `AGENTS.md`, plano, testes e revisão, com você tomando as decisões.
 
 ---
 
@@ -230,8 +218,23 @@ _(nenhum registro ainda)_
 
 ---
 
+## Fontes
+
+Consultadas em 2026-11-21. Os perfis das ferramentas vêm na maior parte de comparativos de terceiros.
+
+- [SentinelOne — CVE-2025-48757](https://www.sentinelone.com/vulnerability-database/cve-2025-48757/) — base de vulnerabilidades
+- [The Register — App no Lovable expôs 18 mil usuários](https://www.theregister.com/2026/02/27/lovable_app_vulnerabilities) — imprensa
+- [Superblocks — Falha de RLS no Lovable](https://www.superblocks.com/blog/lovable-rls-breach) — terceiro
+- [dev.to — Teste de v0, Bolt, Lovable e Replit](https://dev.to/techsifted/best-ai-app-builders-in-2026-i-tested-v0-boltnew-lovable-and-replit-agent-45f4) — terceiro
+- [Morph — 10 app builders comparados](https://www.morphllm.com/best-ai-app-builder) — terceiro
+- [Geekflare — Melhores app builders 2026](https://geekflare.com/guides/best-ai-app-builders/) — terceiro
+- [Jotform — Alternativas ao Rork](https://www.jotform.com/blog/rork-alternatives/) — terceiro
+
+---
+
 ## Histórico
 
 | Data | Alteração |
 |---|---|
+| 2026-11-21 | Revisão: modelo de prompt movido para `modelos/`, link para o fluxo de desenvolvimento, itens não verificados marcados, fontes e campo de revisão. |
 | 2026-11-21 | Criação do documento com ponto de vista, critérios de uso, ferramentas, modelo de pedido, checklist e caminho para o projeto real. |

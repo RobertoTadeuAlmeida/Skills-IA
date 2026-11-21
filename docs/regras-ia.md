@@ -2,6 +2,7 @@
 
 > **Objetivo:** regras que toda IA (chat ou agente) deve seguir ao trabalhar nos meus projetos, principalmente **o que não fazer**.
 > **Última revisão:** 2026-11-21
+> **Revisar a cada:** 6 meses
 
 Este documento é a **fonte única** das regras. Todas as ferramentas devem referenciá-lo (veja [Como aplicar](#como-aplicar-em-um-projeto)). Ele tem três níveis:
 
@@ -67,7 +68,7 @@ Ajustes para uma ferramenta específica. Adicione conforme descobrir comportamen
 
 ### Agentes de código (Claude Code, Copilot Agent, Cursor, Codex)
 
-- Usar o modo plano em tarefas com mais de 3 arquivos.
+- Usar o modo plano em tarefas grandes ou que alterem vários arquivos.
 - Bloquear comandos destrutivos também nas **permissões** da ferramenta, não só neste texto.
 
 ### Chats (ChatGPT, Claude, Gemini e outros)
@@ -103,18 +104,12 @@ Se uma mesma preferência se repetir em vários projetos, ela pode subir para as
 
 ## Como aplicar em um projeto
 
-1. Copie as regras deste documento para um **`AGENTS.md`** na raiz do projeto, ou faça o `AGENTS.md` apontar para cá.
-2. Faça cada ferramenta usar esse arquivo:
+1. Copie o [modelo de AGENTS.md](../modelos/AGENTS.md) para a raiz do projeto. Ele já traz as regras universais deste documento.
+2. Faça cada ferramenta usar esse arquivo. No Claude Code, crie um `CLAUDE.md` com `@AGENTS.md`. Para as outras ferramentas, veja [Arquivo de regras de cada ferramenta](ides-e-agentes.md#arquivo-de-regras-de-cada-ferramenta).
+3. Adicione regras específicas do projeto na seção própria do `AGENTS.md` (ex.: "não alterar a pasta `migrations/`").
+4. Bloqueie os comandos destrutivos também nas **permissões** da ferramenta.
 
-| Ferramenta | Como referenciar |
-|---|---|
-| Claude Code | No `CLAUDE.md`: `@AGENTS.md` |
-| GitHub Copilot | Lê `AGENTS.md`, ou crie `.github/copilot-instructions.md` apontando para ele |
-| Cursor, Codex, Zed, Junie | Leem `AGENTS.md` direto |
-| Outras ferramentas | Veja [IDEs e agentes de código](ides-e-agentes.md#arquivo-de-regras-de-cada-ferramenta) |
-| Chats | Cole as regras nas instruções do Project / GPT / Gem |
-
-3. Adicione regras específicas do projeto em uma seção própria do `AGENTS.md` (ex.: "não alterar a pasta `migrations/`").
+Quando mudar uma regra universal aqui, atualize também o [modelo de AGENTS.md](../modelos/AGENTS.md).
 
 Este repositório já segue esse modelo: veja [AGENTS.md](../AGENTS.md).
 
@@ -124,6 +119,7 @@ Este repositório já segue esse modelo: veja [AGENTS.md](../AGENTS.md).
 
 | Data | Alteração |
 |---|---|
+| 2026-11-21 | Revisão: "Como aplicar" usa o modelo de AGENTS.md, tabela de ferramentas centralizada em IDEs e agentes, limite de "3 arquivos" removido. |
 | 2026-11-21 | Preferências pessoais passam a ser construídas e documentadas no `AGENTS.md` de cada projeto. |
 | 2026-11-21 | Tabela "Como aplicar" atualizada (Gemini CLI → Zed/Junie) e link para IDEs e agentes. |
 | 2026-11-21 | Criação do documento com regras universais, por IA, preferências pessoais e como aplicar. |

@@ -2,6 +2,7 @@
 
 > **Objetivo:** saber qual IDE com IA ou agente de código usar para cada situação e como trabalhar com cada um.
 > **Última revisão:** 2026-11-21
+> **Revisar a cada:** 3 meses
 
 Este mercado muda mais rápido que o de chats: produtos são comprados, renomeados e descontinuados em meses. Por isso o documento evita preços e versões de modelos e foca no **perfil** de cada ferramenta. Antes de assinar algo, confira a página oficial.
 
@@ -18,6 +19,7 @@ Este mercado muda mais rápido que o de chats: produtos são comprados, renomead
 - [Arquivo de regras de cada ferramenta](#arquivo-de-regras-de-cada-ferramenta)
 - [Boas práticas](#boas-práticas)
 - [Minhas experiências](#minhas-experiências)
+- [Fontes](#fontes)
 - [Histórico](#histórico)
 
 ---
@@ -125,7 +127,7 @@ Quanto maior a autonomia, mais importante é ter [regras escritas](regras-ia.md)
 
 **Como trabalhar com ele**
 - Revise e ajuste a especificação gerada; ela vira a fonte da verdade do projeto.
-- Coloque regras do projeto nos arquivos de **steering** (`.kiro/steering/`).
+- Coloque regras do projeto nos arquivos de **steering** (`.kiro/steering/`) ⚠️ caminho não verificado.
 - Combina muito bem com a [Dica 2 — Inclua documentação](dicas.md#dica-2--inclua-documentação).
 
 **Cuidados**
@@ -156,7 +158,7 @@ Quanto maior a autonomia, mais importante é ter [regras escritas](regras-ia.md)
 - Suporta vários modelos, inclusive locais, e conecta agentes externos (ex.: Claude Code) pelo protocolo ACP.
 
 **Como trabalhar com ele**
-- Coloque regras num `AGENTS.md` ou `.rules`.
+- Coloque regras num `AGENTS.md` ou `.rules` ⚠️ não verificado.
 - Bom para quem quer um editor leve e escolher o próprio modelo.
 
 **Cuidados**
@@ -288,19 +290,23 @@ Você descreve a tarefa (ou atribui uma issue), o agente trabalha sozinho num am
 
 ## Arquivo de regras de cada ferramenta
 
-Onde colocar as [Regras para IAs](regras-ia.md) em cada ferramenta.
+Onde colocar as [Regras para IAs](regras-ia.md) em cada ferramenta. **Esta é a tabela de referência do repositório**; os outros documentos apontam para cá.
+
+Comece pelo [modelo de AGENTS.md](../modelos/AGENTS.md) e faça cada ferramenta ler esse arquivo.
 
 | Ferramenta | Arquivo |
 |---|---|
-| Padrão aberto (Codex, Cursor, Copilot, Zed, Junie e outros) | `AGENTS.md` |
-| Claude Code | `CLAUDE.md` (pode importar `@AGENTS.md`) |
+| Padrão aberto (Codex, Cursor, Copilot, Junie e outros) | `AGENTS.md` |
+| Claude Code | `CLAUDE.md` contendo `@AGENTS.md` |
 | GitHub Copilot | `.github/copilot-instructions.md` ou `AGENTS.md` |
 | Cursor | `.cursor/rules/` ou `AGENTS.md` |
-| Kiro | `.kiro/steering/` |
 | JetBrains Junie | `.junie/guidelines.md` ou `AGENTS.md` |
 | Cline | `.clinerules` |
-| Zed | `.rules` ou `AGENTS.md` |
 | Aider | `--read CONVENTIONS.md` (ou `AGENTS.md`) |
+| Kiro | `.kiro/steering/` ⚠️ não verificado |
+| Zed | `.rules` ou `AGENTS.md` ⚠️ não verificado |
+| Antigravity | ⚠️ não verificado; confira na documentação |
+| Chats (ChatGPT, Claude, Gemini) | Instruções do Project / GPT / Gem |
 
 Confira na documentação de cada ferramenta se ela já lê `AGENTS.md` direto. O suporte muda com frequência.
 
@@ -328,8 +334,25 @@ _(nenhum registro ainda)_
 
 ---
 
+## Fontes
+
+Consultadas em 2026-11-21. A maioria é de comparativos de terceiros; confirme nas páginas oficiais de cada ferramenta.
+
+- [Google Developers Blog — Transitioning Gemini CLI to Antigravity CLI](https://developers.googleblog.com/en/an-important-update-transitioning-gemini-cli-to-antigravity-cli/) — oficial
+- [Cognition — Windsurf's next chapter](https://devin.ai/blog/windsurfs-next-chapter) — oficial
+- [JetBrains — Junie sai do beta](https://blog.jetbrains.com/junie/2026/06/junie-coding-agent-out-of-beta/) — oficial
+- [JetBrains — Junie CLI](https://blog.jetbrains.com/junie/2026/03/junie-cli-the-llm-agnostic-coding-agent-is-now-in-beta/) — oficial
+- [Claude Code — Memória e CLAUDE.md](https://code.claude.com/docs/en/memory) — oficial
+- [The Register — Gemini CLI e Antigravity](https://www.theregister.com/ai-ml/2026/05/20/bye-bye-gemini-cli-google-nudges-devs-toward-antigravity/5243605) — terceiro
+- [dev.to — Windsurf agora é Devin Desktop](https://dev.to/hassann/devin-vs-cursor-in-2026-windsurf-is-now-devin-desktop-ajo) — terceiro
+- [Digital Applied — Panorama de IDEs com IA, maio de 2026](https://www.digitalapplied.com/blog/ai-coding-ide-landscape-may-2026-10-tools) — terceiro
+- [dev.to — Comparação de agentes de terminal 2026](https://dev.to/jangwook_kim_e31e7291ad98/terminal-ai-coding-agents-compared-2026-claude-code-vs-codex-cli-vs-gemini-cli-vs-aider-50ac) — terceiro
+
+---
+
 ## Histórico
 
 | Data | Alteração |
 |---|---|
+| 2026-11-21 | Revisão: tabela de arquivos de regras virou a referência única (inclui chats), itens não verificados marcados, fontes e campo de revisão. |
 | 2026-11-21 | Criação do documento com IDEs, extensões, agentes CLI e na nuvem, arquivos de regras e boas práticas. |

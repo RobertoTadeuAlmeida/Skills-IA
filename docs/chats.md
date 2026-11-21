@@ -2,6 +2,7 @@
 
 > **Objetivo:** saber rapidamente qual chat de IA usar para cada tipo de tarefa e como tirar o melhor dele.
 > **Última revisão:** 2026-11-21
+> **Revisar a cada:** 3 meses
 
 Os modelos e recursos mudam rápido. Este documento foca no **perfil** de cada chat (em que ele se destaca e como trabalhar com ele), não em versões específicas de modelos. Ao revisar, atualize a data acima e registre o que mudou no [histórico](#histórico).
 
@@ -20,6 +21,7 @@ Os modelos e recursos mudam rápido. Este documento foca no **perfil** de cada c
 - [Le Chat (Mistral)](#le-chat-mistral)
 - [Boas práticas para qualquer chat](#boas-práticas-para-qualquer-chat)
 - [Minhas experiências](#minhas-experiências)
+- [Fontes](#fontes)
 - [Histórico](#histórico)
 
 ---
@@ -201,17 +203,9 @@ Os modelos e recursos mudam rápido. Este documento foca no **perfil** de cada c
 
 ## Boas práticas para qualquer chat
 
-> Versão detalhada, com exemplos e links de prompt engineering: [Dicas para trabalhar com IA](dicas.md).
+As boas práticas valem para qualquer IA e ficam num lugar só: [Dicas para trabalhar com IA](dicas.md). Lá estão as dicas gerais com exemplos, as dicas por IA e os guias oficiais de prompt engineering.
 
-1. **Dê contexto:** quem você é, objetivo, público, restrições e formato esperado.
-2. **Mostre exemplos** do resultado que você quer (few-shot).
-3. **Divida tarefas grandes** em etapas; valide cada uma antes de seguir.
-4. **Peça para perguntar:** "Antes de responder, faça as perguntas que precisar."
-5. **Itere:** refine a resposta ("mais curto", "mais técnico", "em tabela") em vez de recomeçar.
-6. **Verifique fatos e código:** IA erra com confiança — teste o código e confira fontes.
-7. **Nunca envie dados sensíveis** (senhas, chaves de API, dados de clientes) sem saber a política de privacidade.
-8. **Use o recurso de projetos/instruções fixas** do chat para não repetir contexto.
-9. **Compare chats** em tarefas importantes: a mesma pergunta em dois modelos revela erros.
+Resumo em uma linha: **dê contexto, seja específico, mostre exemplos, itere e verifique**.
 
 ---
 
@@ -226,9 +220,17 @@ _(nenhum registro ainda)_
 
 ---
 
+## Fontes
+
+- Páginas oficiais de cada chat (links em cada seção).
+- ⚠️ Os perfis foram escritos com base em conhecimento geral até 2026-11, **sem uma pesquisa dedicada** como a dos outros documentos. Na próxima revisão, confirme os recursos de cada chat nas páginas oficiais e registre as fontes aqui.
+
+---
+
 ## Histórico
 
 | Data | Alteração |
 |---|---|
+| 2026-11-21 | Revisão: boas práticas movidas para Dicas (sem duplicação), seção de fontes e campo de revisão. |
 | 2026-11-21 | Link para o documento de Dicas na seção de boas práticas. |
 | 2026-11-21 | Criação do documento com 8 chats, tabela de uso e boas práticas. |

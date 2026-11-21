@@ -2,6 +2,7 @@
 
 > **Objetivo:** como pedir as coisas para uma IA (chat ou agente) e receber o resultado que você quer na primeira ou segunda tentativa.
 > **Última revisão:** 2026-11-21
+> **Revisar a cada:** 6 meses
 
 Este documento tem duas partes: **dicas gerais**, que valem para qualquer IA, e **dicas por IA**, com o que muda em cada ferramenta e o link para o guia oficial de prompt engineering dela.
 
@@ -19,6 +20,7 @@ As regras do que a IA **não deve fazer** ficam em um documento próprio: [Regra
 - [Dicas por IA](#dicas-por-ia)
 - [Arquivos de instrução por ferramenta](#arquivos-de-instrução-por-ferramenta)
 - [Minhas experiências](#minhas-experiências)
+- [Fontes](#fontes)
 - [Histórico](#histórico)
 
 ---
@@ -80,17 +82,7 @@ Uma especificação escrita vale mais do que qualquer prompt longo. Ela pode ser
 - Mostre **exemplos do projeto**: "siga o padrão de `src/components/Button.tsx`".
 - Documente **decisões**: por que escolheu tal tecnologia, padrões de nome, estrutura de pastas.
 
-Estrutura sugerida para uma especificação:
-
-```markdown
-# <Nome da funcionalidade>
-## Objetivo
-## Requisitos
-## Regras de negócio
-## Tecnologias e padrões
-## Critérios de aceite
-## Fora do escopo
-```
+Modelo pronto para copiar: [modelos/especificacao.md](../modelos/especificacao.md). Ele traz objetivo, requisitos, regras de negócio, tecnologias, critérios de aceite, fora do escopo e decisões.
 
 ### Dica 3 — Siga o guia de prompt engineering de cada IA
 
@@ -126,7 +118,7 @@ A IA, principalmente o agente que edita arquivos e roda comandos, tenta cumprir 
 - Centralize em **um documento de regras** e referencie em todas as ferramentas.
 - Separe as **regras universais** das **regras específicas** de cada IA e das **preferências pessoais**.
 
-O documento de regras deste repositório é o [Regras para IAs](regras-ia.md). Copie e adapte para seus projetos.
+O documento de regras deste repositório é o [Regras para IAs](regras-ia.md). Para um projeto, copie o [modelo de AGENTS.md](../modelos/AGENTS.md), que já traz as regras universais.
 
 ### Outras dicas rápidas
 
@@ -136,6 +128,11 @@ O documento de regras deste repositório é o [Regras para IAs](regras-ia.md). C
 - **Comece conversas novas** quando o assunto mudar; contexto velho atrapalha.
 - **Revise todo código gerado** antes de fazer commit.
 - **Use git:** faça commit antes de deixar um agente mexer no projeto, assim dá para desfazer.
+- **Verifique fatos e código:** a IA erra com confiança; teste o código e confira as fontes.
+- **Compare IAs** em tarefas importantes: a mesma pergunta em dois modelos revela erros.
+- **Nunca envie dados sensíveis** (senhas, chaves de API, dados de clientes) sem conhecer a política de privacidade da ferramenta.
+
+O passo a passo completo de um projeto, juntando todas essas dicas, está em [Fluxo de desenvolvimento com IA](fluxo-desenvolvimento.md).
 
 ---
 
@@ -208,19 +205,11 @@ O documento de regras deste repositório é o [Regras para IAs](regras-ia.md). C
 
 ## Arquivos de instrução por ferramenta
 
-Arquivos que cada ferramenta carrega automaticamente. É onde moram as Dicas 2 e 4 de forma permanente.
+Cada ferramenta carrega automaticamente um arquivo de instruções. É ali que as Dicas 2 e 4 ficam de forma permanente.
 
-| Ferramenta | Arquivo |
-|---|---|
-| Padrão aberto (Codex, Cursor, Copilot, Zed, Junie e outros) | `AGENTS.md` |
-| Claude Code | `CLAUDE.md` (pode importar `@AGENTS.md`) |
-| GitHub Copilot | `.github/copilot-instructions.md` ou `AGENTS.md` |
-| Cursor | `.cursor/rules/` ou `AGENTS.md` |
-| Chats (ChatGPT, Claude, Gemini) | Instruções do Project / GPT / Gem |
+**Recomendação:** escreva as regras uma vez no `AGENTS.md` (use o [modelo](../modelos/AGENTS.md)) e faça os outros arquivos apontarem para ele. No Claude Code, o `CLAUDE.md` só precisa conter `@AGENTS.md`.
 
-Lista completa, com Kiro, Junie, Cline, Zed e Aider: [IDEs e agentes de código](ides-e-agentes.md#arquivo-de-regras-de-cada-ferramenta).
-
-**Recomendação:** escreva as regras uma vez no `AGENTS.md` e faça os outros arquivos apontarem para ele. Assim não há regras duplicadas e desatualizadas.
+A tabela com o arquivo de cada ferramenta fica num lugar só: [Arquivo de regras de cada ferramenta](ides-e-agentes.md#arquivo-de-regras-de-cada-ferramenta).
 
 ---
 
@@ -233,9 +222,27 @@ _(nenhum registro ainda)_
 
 ---
 
+## Fontes
+
+Guias oficiais (consultados em 2026-11-21):
+
+- [Claude — Prompt engineering overview](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/overview) — oficial
+- [Claude Code — Memória e CLAUDE.md](https://code.claude.com/docs/en/memory) — oficial
+- [OpenAI — Prompt engineering](https://developers.openai.com/api/docs/guides/prompt-engineering) — oficial
+- [Google — Prompt design strategies](https://ai.google.dev/gemini-api/docs/prompting-strategies) — oficial
+- [GitHub Copilot — Prompting and context](https://docs.github.com/en/copilot/concepts/prompting-and-context) — oficial
+- [Microsoft — Write a great prompt](https://support.microsoft.com/en-us/microsoft-365-copilot/write-a-great-prompt-in-microsoft-365-copilot) — oficial
+- [Perplexity — Prompt guide](https://docs.perplexity.ai/docs/agent-api/prompt-guide) — oficial
+- [Mistral — Prompting capabilities](https://docs.mistral.ai/guides/prompting_capabilities) — oficial
+- [xAI — Prompt engineering for Grok Code](https://docs.x.ai/docs/guides/grok-code-prompt-engineering) — oficial
+- [InfoQ — AGENTS.md](https://infoq.com/news/2025/08/agents-md/) — terceiro
+
+---
+
 ## Histórico
 
 | Data | Alteração |
 |---|---|
+| 2026-11-21 | Revisão: modelos em `modelos/`, tabela de arquivos de regras centralizada em IDEs e agentes, dicas rápidas ampliadas, fontes e campo de revisão. |
 | 2026-11-21 | Tabela de arquivos de instrução atualizada (Gemini CLI removido) e link para IDEs e agentes. |
 | 2026-11-21 | Criação do documento com 4 dicas gerais, dicas por IA, links de prompt engineering e arquivos de instrução. |
