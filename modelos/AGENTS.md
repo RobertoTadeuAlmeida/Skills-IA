@@ -5,6 +5,7 @@ Modelo de AGENTS.md para qualquer projeto.
 Copie para a raiz do projeto e preencha os campos <entre sinais>.
 Apague as seções que não se aplicam e estes comentários.
 Para o Claude Code, crie também um CLAUDE.md contendo apenas: @AGENTS.md
+Se o projeto tem interface, crie também o DESIGN.md a partir de modelos/DESIGN.md.
 Origem: repositório Skills-IA — docs/regras-ia.md e docs/fluxo-desenvolvimento.md
 -->
 
@@ -44,6 +45,14 @@ Especificação: <caminho, ex.: docs/especificacao.md>
 - <padrão de pastas ou arquitetura>
 - <siga o exemplo de: caminho/para/arquivo-de-referência>
 
+## Identidade visual
+
+<!-- Apague esta seção se o projeto não tiver interface. -->
+
+- Siga o [DESIGN.md](DESIGN.md) em toda tarefa de interface. Ele prevalece sobre qualquer skill de design.
+- Não crie cores, fontes ou componentes fora do DESIGN.md sem perguntar.
+- Use os componentes que já existem antes de criar novos.
+
 ## Regras para IAs
 
 ### Nunca fazer
@@ -72,6 +81,7 @@ Especificação: <caminho, ex.: docs/especificacao.md>
 - Rodar testes e lint depois de mudar código.
 - Fazer mudanças pequenas e focadas.
 - Relatar o que foi feito e as falhas com honestidade.
+- Seguir o DESIGN.md em tarefas de interface, quando ele existir.
 
 ### Regras específicas do projeto
 
@@ -85,6 +95,7 @@ Uma tarefa só está pronta quando:
 - [ ] O código atende aos critérios de aceite da especificação.
 - [ ] Testes e lint passam.
 - [ ] A documentação afetada foi atualizada.
+- [ ] Telas novas ou alteradas foram conferidas no navegador e revisadas (ex.: Playwright CLI e Web Design Guidelines).
 
 ## Preferências pessoais
 

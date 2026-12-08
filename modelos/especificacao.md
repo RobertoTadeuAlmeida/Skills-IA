@@ -42,6 +42,8 @@ Quanto mais específico, menos a IA inventa. Veja docs/dicas.md (Dica 1 e Dica 2
 
 ## Telas e fluxos
 
+Referência visual: <DESIGN.md do projeto, prints, protótipo ou link do design>
+
 1. <Tela> — <o que tem e o que faz>
 2. <Fluxo principal passo a passo>
 
