@@ -1,7 +1,7 @@
 # Fluxo de desenvolvimento com IA
 
 > **Objetivo:** o passo a passo para construir um projeto com IA, da ideia à entrega, ligando todos os documentos deste repositório.
-> **Última revisão:** 2026-11-21
+> **Última revisão:** 2026-12-08
 > **Revisar a cada:** 6 meses
 
 **Princípio:** a IA faz e sugere, **as decisões são minhas**. Em cada etapa fica claro o que a IA faz e o que eu decido.
@@ -51,10 +51,10 @@ Este é o ponto de partida do repositório. Cada etapa aponta para o documento c
 | 0. Tipo de projeto | Sugere com base no risco | Protótipo ou escalável | [Protótipos e MVPs](prototipos-e-mvps.md) |
 | 1. Pesquisa | Pesquisa e compara opções | Stack e ferramentas | [Chats](chats.md) · [IDEs e agentes](ides-e-agentes.md) · [Ferramentas](ferramentas.md) |
 | 2. Especificação | Rascunha, aponta lacunas e faz perguntas | O que entra, o que fica de fora | [Modelo de especificação](../modelos/especificacao.md) · [Dicas](dicas.md) |
-| 3. Repositório | Gera estrutura inicial e AGENTS.md | Regras e padrões | [Modelo de AGENTS.md](../modelos/AGENTS.md) · [Regras](regras-ia.md) |
+| 3. Repositório | Gera estrutura inicial, AGENTS.md e DESIGN.md | Regras, padrões e identidade visual | [Modelo de AGENTS.md](../modelos/AGENTS.md) · [Regras](regras-ia.md) · [Design e identidade](design-e-identidade.md) |
 | 4. Plano | Propõe plano e tarefas | Aprova ou ajusta | — |
 | 5. Implementação | Escreve o código | Aceita ou rejeita cada mudança | [IDEs e agentes](ides-e-agentes.md) |
-| 6. Testes | Escreve e roda testes | Testa manualmente o que importa | — |
+| 6. Testes | Escreve e roda testes; confere telas no navegador | Testa manualmente o que importa | [Ferramentas — Playwright CLI](ferramentas.md#playwright-cli) |
 | 7. Revisão | Revisa o PR | Revisão final e merge | [Ferramentas — revisão de código](ferramentas.md#revisão-de-código-com-ia) |
 | 8. Documentar | Atualiza docs | Registra preferências e aprendizados | [Regras — preferências](regras-ia.md#preferências-pessoais) |
 
@@ -103,6 +103,8 @@ contraditório. Faça as perguntas que precisar antes de sugerir mudanças.
 
 3. Responda às perguntas e feche a primeira versão.
 
+Se o projeto tem interface, aponte a **referência visual** na especificação (prints, protótipo ou o `DESIGN.md`).
+
 **Eu decido:** requisitos, critérios de aceite e o que fica fora do escopo.
 
 ---
@@ -112,11 +114,12 @@ contraditório. Faça as perguntas que precisar antes de sugerir mudanças.
 1. Crie o repositório e faça o primeiro commit **antes** de deixar um agente trabalhar.
 2. Copie o [modelo de AGENTS.md](../modelos/AGENTS.md) para a raiz e preencha stack, comandos, padrões e regras.
 3. Para o Claude Code, crie um `CLAUDE.md` com `@AGENTS.md`. Para outras ferramentas, veja [Arquivo de regras de cada ferramenta](ides-e-agentes.md#arquivo-de-regras-de-cada-ferramenta).
-4. Configure as **permissões** do agente para bloquear comandos destrutivos.
-5. Instale só os servidores MCP necessários ([Servidores MCP](ferramentas.md#servidores-mcp)).
-6. Prepare testes, lint e, se possível, CI. Isso é o que permite ao agente verificar o próprio trabalho.
+4. Se o projeto tem interface, copie o [modelo de DESIGN.md](../modelos/DESIGN.md) e defina a identidade visual ([Design e identidade](design-e-identidade.md)).
+5. Configure as **permissões** do agente para bloquear comandos destrutivos.
+6. Instale só os servidores MCP e as skills necessários ([Servidores MCP](ferramentas.md#servidores-mcp) · [Skills e CLIs](ferramentas.md#skills-e-clis-para-agentes)).
+7. Prepare testes, lint e, se possível, CI. Isso é o que permite ao agente verificar o próprio trabalho.
 
-**Eu decido:** as regras do projeto. Comece pelas [regras universais](regras-ia.md#regras-universais).
+**Eu decido:** as regras e a identidade visual do projeto. Comece pelas [regras universais](regras-ia.md#regras-universais).
 
 ---
 
@@ -159,6 +162,7 @@ Siga AGENTS.md. Ao terminar, rode os testes e o lint e me mostre o resultado.
 - O agente escreve testes para os critérios de aceite e os roda.
 - **Desconfie de "está pronto"** sem testes rodando. É uma das [regras universais](regras-ia.md#nunca-fazer).
 - Teste manualmente o fluxo principal e os casos de risco: permissões, dados de outro usuário, erros.
+- Em telas, peça ao agente para **abrir no navegador** com o [Playwright CLI](ferramentas.md#playwright-cli), tirar prints em desktop e celular e comparar com o `DESIGN.md`.
 
 **Eu decido:** se está pronto, de acordo com a definição de pronto do AGENTS.md.
 
@@ -167,6 +171,7 @@ Siga AGENTS.md. Ao terminar, rode os testes e o lint e me mostre o resultado.
 ## Etapa 7 — Revisão
 
 - Abra um PR e use uma revisão por IA (CodeRabbit, Copilot, Claude Code) como **primeira passada** ([Revisão de código](ferramentas.md#revisão-de-código-com-ia)).
+- Em telas, rode também a skill [Web Design Guidelines](design-e-identidade.md#web-design-guidelines-vercel) (acessibilidade, teclado, formulários).
 - Faça a **revisão final** você mesmo: lógica, segurança, legibilidade e aderência à especificação.
 
 **Eu decido:** o merge.
@@ -177,6 +182,7 @@ Siga AGENTS.md. Ao terminar, rode os testes e o lint e me mostre o resultado.
 
 - Atualize a especificação e a documentação com o que mudou.
 - Se algo na forma de a IA trabalhar te desagradou, registre em **Preferências pessoais** no AGENTS.md do projeto ([como fazer](regras-ia.md#preferências-pessoais)).
+- Se algo no **visual** te desagradou, corrija o `DESIGN.md` do projeto (ex.: na seção "O que NÃO fazer").
 - Registre aprendizados em **Minhas experiências** no documento correspondente deste repositório.
 - Volte à Etapa 5 com a próxima tarefa.
 
@@ -187,7 +193,7 @@ Siga AGENTS.md. Ao terminar, rode os testes e o lint e me mostre o resultado.
 - [ ] Decidi se é protótipo ou projeto escalável (Etapa 0).
 - [ ] Escolhi stack, agente e ferramentas, e registrei o motivo (Etapa 1).
 - [ ] Especificação escrita e revisada com a IA (Etapa 2).
-- [ ] Repositório com primeiro commit, `AGENTS.md`, permissões, testes e lint (Etapa 3).
+- [ ] Repositório com primeiro commit, `AGENTS.md`, `DESIGN.md` (se tiver interface), permissões, testes e lint (Etapa 3).
 - [ ] Plano aprovado, dividido em tarefas pequenas (Etapa 4).
 
 ---
@@ -205,4 +211,5 @@ _(nenhum registro ainda)_
 
 | Data | Alteração |
 |---|---|
+| 2026-12-08 | Identidade visual no fluxo: DESIGN.md na Etapa 3, conferência no navegador na Etapa 6 e Web Design Guidelines na Etapa 7. |
 | 2026-11-21 | Criação do documento com as etapas 0 a 8, papéis da IA e meus e checklist de início. |

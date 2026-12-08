@@ -1,10 +1,10 @@
 # Ferramentas de IA para desenvolvimento
 
 > **Objetivo:** conhecer as ferramentas do mercado que ajudam a desenvolver com IA ou a construir soluções com IA, e saber para que serve cada uma.
-> **Última revisão:** 2026-11-21
+> **Última revisão:** 2026-12-08
 > **Revisar a cada:** 3 meses
 
-Este documento cobre o que fica **em volta** dos chats e agentes de código: automação, construção de agentes, revisão de código, MCP, observabilidade, gateways, bancos vetoriais e modelos locais. Os chats estão em [Chats de IA](chats.md), e as IDEs e os agentes de código em [IDEs e agentes de código](ides-e-agentes.md).
+Este documento cobre o que fica **em volta** dos chats e agentes de código: automação, construção de agentes, revisão de código, MCP, skills, observabilidade, gateways, bancos vetoriais e modelos locais. Os chats estão em [Chats de IA](chats.md), e as IDEs e os agentes de código em [IDEs e agentes de código](ides-e-agentes.md).
 
 ---
 
@@ -15,6 +15,7 @@ Este documento cobre o que fica **em volta** dos chats e agentes de código: aut
 - [Construtores visuais de apps e agentes com LLM](#construtores-visuais-de-apps-e-agentes-com-llm)
 - [Frameworks e SDKs de agentes](#frameworks-e-sdks-de-agentes)
 - [Servidores MCP](#servidores-mcp)
+- [Skills e CLIs para agentes](#skills-e-clis-para-agentes)
 - [Revisão de código com IA](#revisão-de-código-com-ia)
 - [Observabilidade e avaliação de LLM](#observabilidade-e-avaliação-de-llm)
 - [Gateways de LLM](#gateways-de-llm)
@@ -35,6 +36,7 @@ Este documento cobre o que fica **em volta** dos chats e agentes de código: aut
 | Construtores visuais de LLM | Montar chatbots, RAG e agentes arrastando blocos | Dify, Langflow, Flowise |
 | Frameworks de agentes | Construir agentes em código, com controle total | LangGraph, OpenAI Agents SDK, Claude Agent SDK, Mastra |
 | Servidores MCP | Dar ao agente acesso a ferramentas e dados externos | GitHub, Playwright, Context7 |
+| Skills e CLIs para agentes | Ensinar o agente a fazer uma tarefa bem, ou dar a ele uma ferramenta de terminal | Playwright CLI, skills de design ([Design e identidade](design-e-identidade.md)) |
 | Revisão de código | IA que revisa pull requests | CodeRabbit, Greptile, Qodo |
 | Observabilidade | Ver o que o LLM recebeu e respondeu, custo, latência e qualidade | Langfuse, LangSmith, Helicone |
 | Gateways de LLM | Uma API única para vários modelos e provedores | OpenRouter, LiteLLM, Portkey |
@@ -139,7 +141,7 @@ O **MCP (Model Context Protocol)** é o padrão que conecta agentes de IA a ferr
 | Servidor | O que dá ao agente |
 |---|---|
 | GitHub (oficial) | Ler e criar issues, PRs, revisar código, consultar repositórios |
-| Playwright (Microsoft) | Abrir o navegador, navegar, clicar e testar a aplicação |
+| Playwright (Microsoft) | Abrir o navegador, navegar, clicar e testar a aplicação. Em agentes com terminal, prefira o [Playwright CLI](#playwright-cli) |
 | Chrome DevTools | Inspecionar páginas, console, rede e desempenho no Chrome |
 | Context7 | Documentação **atualizada** de bibliotecas, em vez do que o modelo "lembra" |
 | Banco de dados (Postgres etc.) | Consultar o banco; use **somente leitura** |
@@ -150,6 +152,50 @@ O **MCP (Model Context Protocol)** é o padrão que conecta agentes de IA a ferr
 - Prefira servidores **oficiais** ou mantidos pelo fornecedor. Em 2026 foram publicadas dezenas de vulnerabilidades em servidores MCP populares.
 - Dê o **menor acesso possível**: token de leitura, banco somente leitura.
 - Catálogo: https://github.com/modelcontextprotocol/servers
+
+---
+
+## Skills e CLIs para agentes
+
+Uma **skill** é um pacote de instruções (um `SKILL.md`, às vezes com scripts) que o agente carrega **só quando a tarefa pede**. Um **CLI para agentes** é uma ferramenta de terminal feita para o agente chamar com comandos curtos. Os dois gastam menos contexto que um servidor MCP, porque nada fica carregado o tempo todo.
+
+**Como instalar skills**
+
+| Forma | Comando | Onde fica |
+|---|---|---|
+| CLI `skills` (Vercel), no projeto | `npx skills add <repositório> --skill "<nome>"` | `.claude/skills/` do projeto |
+| CLI `skills`, para todos os projetos | `npx skills add <repositório> --skill "<nome>" -g -a claude-code` | `~/.claude/skills/` |
+| Plugin do Claude Code | `/plugin marketplace add <repositório>` e `/plugin install <plugin>` | Gerenciado pelo Claude Code |
+| Manual | Copiar o `SKILL.md` para `.claude/skills/<nome>/` | Onde você copiar |
+
+Outros agentes (Cursor, Codex, Copilot) também leem skills; o CLI `skills` instala para eles com a opção `-a`.
+
+**Dicas**
+- **Leia o `SKILL.md` antes de instalar.** É texto que o agente segue com as suas permissões, e pode mandar rodar scripts.
+- Prefira skills **oficiais** ou de fornecedores conhecidos; trate as da comunidade como código de terceiros.
+- Instale **por projeto** quando a skill só faz sentido ali.
+- Skills de design (Taste Skill, Image to Code, Web Design Guidelines) estão em [Design e identidade](design-e-identidade.md).
+
+### Playwright CLI
+
+**Link:** https://playwright.dev/agent-cli/introduction · repositório: https://github.com/microsoft/playwright-cli
+
+- **Em que é bom:** dá ao agente um navegador. Ele abre a aplicação, clica, preenche formulários, tira prints, grava vídeo e rastreamento, e conversa com testes do Playwright. É da Microsoft e foi feito para agentes de código: os comandos são curtos e os dados (prints, snapshots) ficam em arquivos, não no contexto.
+- **CLI ou MCP?** Se o agente tem terminal (Claude Code, Codex, Copilot), use o **CLI**: gasta bem menos contexto. Se o agente não tem terminal (chats, ambientes isolados), use o [servidor MCP](#servidores-mcp).
+- **Instalar** (requer Node.js 20 ou mais recente):
+
+```bash
+npm install -g @playwright/cli@latest
+playwright-cli install --skills -g   # instala a skill para todos os projetos
+```
+
+Ou como plugin no Claude Code: `/plugin marketplace add microsoft/playwright-cli` e `/plugin install playwright-cli`.
+
+- **Uso em desenvolvimento:**
+  - Conferir telas: "abra http://localhost:3000 com o playwright-cli e tire prints do fluxo de login, em desktop e celular".
+  - Testar fluxos e reproduzir bugs antes de corrigir.
+  - Gerar ou consertar testes do Playwright a partir do que o agente fez no navegador.
+- **Cuidados:** roda sem janela por padrão (use o modo com janela para acompanhar). Não use com contas e dados reais de produção; prefira ambiente local ou de testes.
 
 ---
 
@@ -241,7 +287,8 @@ Rodar modelos abertos no seu computador: sem custo por uso, funciona offline e o
 | Automatizar o fluxo do time com IA | n8n (self-hosted) + LLM via API + Slack/Teams |
 | Chatbot sobre documentos da empresa (rápido) | Dify ou Flowise + pgvector |
 | Agente em produção, do jeito escalável | LangGraph ou SDK do provedor + Langfuse + LiteLLM + testes/evals |
-| Turbinar o agente de código | Claude Code / Cursor + MCP do GitHub, Playwright e Context7 |
+| Turbinar o agente de código | Claude Code / Cursor + MCP do GitHub e Context7 + Playwright CLI |
+| Interface com a identidade do projeto | `DESIGN.md` + Taste Skill + Playwright CLI + Web Design Guidelines ([Design e identidade](design-e-identidade.md)) |
 | Qualidade nos PRs | CodeRabbit ou Qodo + revisão humana + [regras](regras-ia.md) |
 | Experimentar sem custo e com privacidade | Ollama + Open WebUI ou um agente que aceite modelo local |
 
@@ -270,6 +317,9 @@ Consultadas em 2026-11-21. Os rankings variam entre fontes; aqui só a utilidade
 - [Firecrawl — Ferramentas de observabilidade de LLM](https://www.firecrawl.dev/blog/best-llm-observability-tools) — terceiro
 - [dev.to — Gateways de LLM 2026](https://dev.to/moksh/llm-gateways-in-2026-openrouter-litellm-portkey-and-cloudflare-compared-4le) — terceiro
 - [OpenRouter — OpenRouter vs LiteLLM](https://openrouter.ai/blog/insights/openrouter-vs-litellm/) — fornecedor
+- [Playwright — Playwright CLI para agentes](https://playwright.dev/agent-cli/introduction) — oficial · consultado em 2026-12-08
+- [Playwright — Instalação do CLI](https://playwright.dev/agent-cli/installation) — oficial · consultado em 2026-12-08
+- [Microsoft — playwright-cli (README)](https://github.com/microsoft/playwright-cli) — oficial · consultado em 2026-12-08
 
 ---
 
@@ -277,5 +327,6 @@ Consultadas em 2026-11-21. Os rankings variam entre fontes; aqui só a utilidade
 
 | Data | Alteração |
 |---|---|
+| 2026-12-08 | Nova categoria [Skills e CLIs para agentes](#skills-e-clis-para-agentes) com o Playwright CLI; combinação para interface com identidade. |
 | 2026-11-21 | Revisão: fontes e campo de revisão. |
 | 2026-11-21 | Criação do documento com 9 categorias de ferramentas e combinações sugeridas. |

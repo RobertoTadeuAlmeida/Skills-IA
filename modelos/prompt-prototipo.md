@@ -3,6 +3,7 @@
 <!--
 Modelo de pedido para ferramentas que criam aplicações do zero
 (Lovable, Bolt, v0, Replit etc.). Veja docs/prototipos-e-mvps.md.
+Para o campo Visual, veja docs/design-e-identidade.md e modelos/DESIGN.md.
 Copie o bloco abaixo, preencha e cole na ferramenta.
 -->
 
@@ -18,7 +19,7 @@ Telas:
 Fluxo principal: <passo a passo do usuário>.
 
 Dados: use apenas dados fictícios.
-Visual: <estilo, cores, referência>.
+Visual: <estilo, cores, referência; se já houver, cole o DESIGN.md do projeto>.
 Fora do escopo: pagamentos, e-mails reais, integrações externas.
 ```
 

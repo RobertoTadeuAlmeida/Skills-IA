@@ -1,7 +1,7 @@
 # Regras para IAs
 
 > **Objetivo:** regras que toda IA (chat ou agente) deve seguir ao trabalhar nos meus projetos, principalmente **o que não fazer**.
-> **Última revisão:** 2026-11-21
+> **Última revisão:** 2026-12-08
 > **Revisar a cada:** 6 meses
 
 Este documento é a **fonte única** das regras. Todas as ferramentas devem referenciá-lo (veja [Como aplicar](#como-aplicar-em-um-projeto)). Ele tem três níveis:
@@ -59,6 +59,7 @@ Se houver conflito, vale a regra mais específica: **preferência pessoal declar
 - Fazer mudanças pequenas e focadas na tarefa.
 - Explicar o que foi feito e relatar falhas com honestidade.
 - Atualizar a documentação quando o comportamento mudar.
+- Seguir o `DESIGN.md` do projeto em tarefas de interface, quando ele existir ([Design e identidade](design-e-identidade.md)).
 
 ---
 
@@ -119,6 +120,7 @@ Este repositório já segue esse modelo: veja [AGENTS.md](../AGENTS.md).
 
 | Data | Alteração |
 |---|---|
+| 2026-12-08 | Nova regra em "Sempre fazer": seguir o `DESIGN.md` do projeto em tarefas de interface. |
 | 2026-11-21 | Revisão: "Como aplicar" usa o modelo de AGENTS.md, tabela de ferramentas centralizada em IDEs e agentes, limite de "3 arquivos" removido. |
 | 2026-11-21 | Preferências pessoais passam a ser construídas e documentadas no `AGENTS.md` de cada projeto. |
 | 2026-11-21 | Tabela "Como aplicar" atualizada (Gemini CLI → Zed/Junie) e link para IDEs e agentes. |

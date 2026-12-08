@@ -14,10 +14,11 @@ Leia só o que a tarefa pede, para não encher o contexto.
 | Começar ou conduzir um projeto com IA | [docs/fluxo-desenvolvimento.md](docs/fluxo-desenvolvimento.md) |
 | Criar o AGENTS.md de um projeto | [modelos/AGENTS.md](modelos/AGENTS.md) e [docs/regras-ia.md](docs/regras-ia.md) |
 | Escrever uma especificação | [modelos/especificacao.md](modelos/especificacao.md) |
+| Criar ou revisar interface, ou definir a identidade visual (DESIGN.md) | [docs/design-e-identidade.md](docs/design-e-identidade.md) e [modelos/DESIGN.md](modelos/DESIGN.md) |
 | Validar uma ideia com protótipo ou MVP | [docs/prototipos-e-mvps.md](docs/prototipos-e-mvps.md) e [modelos/prompt-prototipo.md](modelos/prompt-prototipo.md) |
 | Escolher um chat de IA | [docs/chats.md](docs/chats.md) |
 | Escolher IDE ou agente de código, ou o arquivo de regras de uma ferramenta | [docs/ides-e-agentes.md](docs/ides-e-agentes.md) |
-| Escolher ferramentas de apoio (n8n, MCP, RAG, observabilidade etc.) | [docs/ferramentas.md](docs/ferramentas.md) |
+| Escolher ferramentas de apoio (n8n, MCP, skills, Playwright CLI, RAG, observabilidade etc.) | [docs/ferramentas.md](docs/ferramentas.md) |
 | Escrever bons prompts | [docs/dicas.md](docs/dicas.md) |
 | Entender um termo | [docs/glossario.md](docs/glossario.md) |
 

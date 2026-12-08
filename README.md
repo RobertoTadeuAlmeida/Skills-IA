@@ -6,7 +6,7 @@ O objetivo é que **pessoas e agentes de IA** que chegam aqui consigam seguir as
 
 **Princípio:** a IA faz e sugere, **as decisões são minhas**.
 
-> **Última atualização:** 2026-11-21
+> **Última atualização:** 2026-12-08
 
 ---
 
@@ -16,6 +16,7 @@ O objetivo é que **pessoas e agentes de IA** que chegam aqui consigam seguir as
 |---|---|
 | **Começar um projeto com IA** | [Fluxo de desenvolvimento](docs/fluxo-desenvolvimento.md) → [modelo de especificação](modelos/especificacao.md) → [modelo de AGENTS.md](modelos/AGENTS.md) |
 | **Validar uma ideia rápido** (protótipo/MVP) | [Protótipos e MVPs](docs/prototipos-e-mvps.md) → [modelo de prompt](modelos/prompt-prototipo.md) |
+| **Dar identidade visual** às aplicações (não genéricas) | [Design e identidade](docs/design-e-identidade.md) → [modelo de DESIGN.md](modelos/DESIGN.md) |
 | **Definir regras para as IAs** num projeto | [Regras para IAs](docs/regras-ia.md) → [modelo de AGENTS.md](modelos/AGENTS.md) |
 | **Escolher ferramentas** | [Chats](docs/chats.md) · [IDEs e agentes](docs/ides-e-agentes.md) · [Ferramentas de apoio](docs/ferramentas.md) |
 | **Pedir melhor para a IA** | [Dicas para trabalhar com IA](docs/dicas.md) |
@@ -29,14 +30,15 @@ O objetivo é que **pessoas e agentes de IA** que chegam aqui consigam seguir as
 
 | Documento | Responde a dúvida | Última revisão | Revisar a cada |
 |---|---|---|---|
-| [Fluxo de desenvolvimento com IA](docs/fluxo-desenvolvimento.md) | Qual o passo a passo para construir um projeto com IA, da ideia à entrega | 2026-11-21 | 6 meses |
-| [Regras para IAs](docs/regras-ia.md) | O que toda IA deve (e não deve) fazer nos meus projetos e como aplicar essas regras | 2026-11-21 | 6 meses |
+| [Fluxo de desenvolvimento com IA](docs/fluxo-desenvolvimento.md) | Qual o passo a passo para construir um projeto com IA, da ideia à entrega | 2026-12-08 | 6 meses |
+| [Regras para IAs](docs/regras-ia.md) | O que toda IA deve (e não deve) fazer nos meus projetos e como aplicar essas regras | 2026-12-08 | 6 meses |
+| [Design e identidade visual com IA](docs/design-e-identidade.md) | Como fazer a IA criar interfaces com a identidade do projeto, e quais skills e ferramentas usar para gerar, conferir e revisar | 2026-12-08 | 3 meses |
 | [Dicas para trabalhar com IA](docs/dicas.md) | Como pedir as coisas para uma IA: dicas gerais, dicas por IA e guias oficiais de prompt engineering | 2026-11-21 | 6 meses |
 | [Chats de IA](docs/chats.md) | Qual chat de IA usar para cada tarefa e como trabalhar com ele | 2026-11-21 | 3 meses |
 | [IDEs e agentes de código](docs/ides-e-agentes.md) | Qual IDE com IA ou agente de código usar e como trabalhar com cada um | 2026-11-21 | 3 meses |
 | [IAs para protótipos e MVPs](docs/prototipos-e-mvps.md) | Quando e como usar IAs que criam aplicações do zero sem olhar o código | 2026-11-21 | 3 meses |
-| [Ferramentas de IA para desenvolvimento](docs/ferramentas.md) | Para que servem n8n, Dify, frameworks de agentes, MCP, revisão de código, observabilidade, gateways, bancos vetoriais e modelos locais | 2026-11-21 | 3 meses |
-| [Glossário](docs/glossario.md) | O que significam os termos usados nos documentos | 2026-11-21 | 12 meses |
+| [Ferramentas de IA para desenvolvimento](docs/ferramentas.md) | Para que servem n8n, Dify, frameworks de agentes, MCP, skills e Playwright CLI, revisão de código, observabilidade, gateways, bancos vetoriais e modelos locais | 2026-12-08 | 3 meses |
+| [Glossário](docs/glossario.md) | O que significam os termos usados nos documentos | 2026-12-08 | 12 meses |
 
 Itens marcados com ⚠️ **não verificado** nos documentos ainda precisam ser confirmados em fonte oficial.
 
@@ -56,6 +58,7 @@ Arquivos prontos para copiar para os seus projetos.
 | Modelo | Para que serve |
 |---|---|
 | [modelos/AGENTS.md](modelos/AGENTS.md) | Instruções e regras para todas as IAs de um projeto (stack, comandos, regras, definição de pronto, preferências) |
+| [modelos/DESIGN.md](modelos/DESIGN.md) | Identidade visual do projeto para as IAs seguirem (cores, tipografia, componentes, o que não fazer) |
 | [modelos/especificacao.md](modelos/especificacao.md) | Especificação de projeto ou funcionalidade para entregar à IA |
 | [modelos/prompt-prototipo.md](modelos/prompt-prototipo.md) | Pedido para ferramentas que criam protótipos e MVPs |
 | [modelos/documento.md](modelos/documento.md) | Modelo para criar um novo documento neste repositório |
@@ -72,14 +75,16 @@ Arquivos prontos para copiar para os seus projetos.
 ├── docs/
 │   ├── fluxo-desenvolvimento.md  # Passo a passo de um projeto com IA (ponto de partida)
 │   ├── regras-ia.md              # Regras universais e por IA; como aplicar
+│   ├── design-e-identidade.md    # Identidade visual: DESIGN.md e skills de design
 │   ├── dicas.md                  # Dicas gerais e por IA + guias de prompt engineering
 │   ├── chats.md                  # Chats de IA: em que cada um é bom e como usar
 │   ├── ides-e-agentes.md         # IDEs com IA, extensões, agentes CLI e na nuvem
 │   ├── prototipos-e-mvps.md      # IAs que criam apps do zero para protótipos e MVPs
-│   ├── ferramentas.md            # Automação, agentes, MCP, revisão, observabilidade, RAG, modelos locais
+│   ├── ferramentas.md            # Automação, agentes, MCP, skills/CLIs, revisão, observabilidade, RAG, modelos locais
 │   └── glossario.md              # Termos usados nos documentos
 └── modelos/
     ├── AGENTS.md                 # Modelo de AGENTS.md para projetos
+    ├── DESIGN.md                 # Modelo de identidade visual para projetos
     ├── especificacao.md          # Modelo de especificação
     ├── prompt-prototipo.md       # Modelo de pedido de protótipo
     └── documento.md              # Modelo de novo documento deste repositório
@@ -100,6 +105,7 @@ Arquivos prontos para copiar para os seus projetos.
 
 | Data | Alteração |
 |---|---|
+| 2026-12-08 | Novo documento [Design e identidade visual](docs/design-e-identidade.md) e [modelo de DESIGN.md](modelos/DESIGN.md); categoria Skills e CLIs (Playwright CLI) em [Ferramentas](docs/ferramentas.md); identidade visual no fluxo, nas regras, nos modelos e no glossário. |
 | 2026-11-21 | Repositório renomeado de "Skils-IA" para "Skills-IA". |
 | 2026-11-21 | Revisão geral: novo [Fluxo de desenvolvimento](docs/fluxo-desenvolvimento.md) e [Glossário](docs/glossario.md); pasta `modelos/` (AGENTS.md, especificação, prompt de protótipo e modelo de documento); "Por onde começar"; mapa para agentes no AGENTS.md; fontes e "Revisar a cada" em todos os documentos; conteúdo duplicado centralizado. |
 | 2026-11-21 | [Regras para IAs](docs/regras-ia.md): preferências pessoais passam a ser documentadas no `AGENTS.md` de cada projeto. |
